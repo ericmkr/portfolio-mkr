@@ -232,18 +232,15 @@ header {
    display: block;
    border-radius: 18.75rem;
    margin-right: 1.875rem;
-   /* overflow: hidden; */
 }
         
 .hero-content {
    max-width: 50rem;
    /* width: min(90%, 70rem); */
-   /* margin-inline: auto; */
 }
 
 .hero-tag {
    font-size: 1.125rem;
-   font-weight: 500;
 }
 
 strong {

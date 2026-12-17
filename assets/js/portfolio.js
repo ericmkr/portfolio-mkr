@@ -3,6 +3,8 @@ import "./theme.js";
 
 console.info("portfolio.js ok.");
 
+history.scrollRestoration = "manual";
+
 const learnMoreBtn = document.querySelector(".learn-more-btn");
 
 const projectDetails = document.querySelector(".project-details");
@@ -106,7 +108,16 @@ learnMoreBtn?.addEventListener("click", () => {
 });
 
 /* Open and scroll to the project requested by the incoming link. */
-if (projectDetails && projectDetails.id.toLowerCase() === project?.toLowerCase()) {
+const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+const isPageRefresh = navigationType === "reload" || performance.navigation?.type === 1;
+
+if (isPageRefresh) {
+   window.addEventListener("pageshow", () => {
+      requestAnimationFrame(() => {
+         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      });
+   }, { once: true });
+} else if (projectDetails && projectDetails.id.toLowerCase() === project?.toLowerCase()) {
    setProjectDetailsState(true);
 }
 
@@ -114,7 +125,9 @@ detailsCloseBtn?.addEventListener("click", () => {
 
    setProjectDetailsState(false);
 
-   learnMoreBtn?.focus();
+   smoothlyScrollTo(0);
+
+   learnMoreBtn?.focus({ preventScroll: true });
 
 });
 
