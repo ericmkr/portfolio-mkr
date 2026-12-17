@@ -31,22 +31,41 @@ const urlParams = new URLSearchParams(window.location.search);
 
 const project = urlParams.get("project");
 
-/* =========================
-   FLOWTRACK PROJECT DETAILS OPENING
-   ========================= */
+function smoothlyScrollTo(top) {
 
-if (project === "flowtrack") {
+   const startTop = window.scrollY;
+   const distance = top - startTop;
 
-   projectDetails.classList.add("is-open");
+   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(distance) < 1) {
+      window.scrollTo(0, top);
+      return;
+   }
 
-   // Mise à jour de l'accessibilité
-   projectDetails.setAttribute("aria-hidden", "false");
+   const duration = 1100;
+   const startedAt = performance.now();
+   const root = document.documentElement;
+   const previousScrollBehavior = root.style.scrollBehavior;
+   root.style.scrollBehavior = "auto";
 
-   // Le bouton doit également refléter l'état ouvert
-   learnMoreBtn.setAttribute("aria-expanded", "true");
+   function animateScroll(now) {
 
-   // Modification du texte du bouton
-   learnMoreBtn.textContent = "Réduire";
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const easedProgress = progress < 0.5
+         ? 4 * progress ** 3
+         : 1 - ((-2 * progress + 2) ** 3) / 2;
+
+      window.scrollTo(0, startTop + distance * easedProgress);
+
+      if (progress < 1) {
+         requestAnimationFrame(animateScroll);
+      } else {
+         root.style.scrollBehavior = previousScrollBehavior;
+      }
+
+   }
+
+   requestAnimationFrame(animateScroll);
+
 }
 
 /* =========================
@@ -67,11 +86,12 @@ function setProjectDetailsState(isOpen) {
 
    if (isOpen) {
 
-      projectDetails.scrollIntoView({
+      requestAnimationFrame(() => {
 
-         behavior: "smooth",
+         const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+         const detailsTop = projectDetails.getBoundingClientRect().top + window.scrollY;
 
-         block: "start"
+         smoothlyScrollTo(Math.max(0, detailsTop - headerHeight));
 
       });
 
@@ -84,6 +104,11 @@ learnMoreBtn?.addEventListener("click", () => {
    setProjectDetailsState(!projectDetails.classList.contains("is-open"));
 
 });
+
+/* Open and scroll to the project requested by the incoming link. */
+if (projectDetails && projectDetails.id.toLowerCase() === project?.toLowerCase()) {
+   setProjectDetailsState(true);
+}
 
 detailsCloseBtn?.addEventListener("click", () => {
 

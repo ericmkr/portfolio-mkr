@@ -462,7 +462,7 @@ strong {
 
 .about-grid {
    display: grid;
-   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));            
+   grid-template-columns: repeat(2, minmax(0, 1fr));
    gap: 3rem;         
    margin-top: 3rem;        
 }
@@ -575,6 +575,186 @@ strong {
 .experience-item p {
    color: var(--muted);
    font-size: .95rem;
+}
+
+/* CV DOWNLOAD CARD */
+.cv-card {
+   position: relative;
+   isolation: isolate;
+   display: grid;
+   grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+   align-items: center;
+   gap: 1.75rem;
+   grid-column: 1 / -1;
+   margin-top: -1.5rem;
+   padding: 1.5rem 1.75rem;
+   overflow: hidden;
+   border: 1px solid var(--border);
+   border-radius: 1rem;
+   background: var(--bg);
+   transition: border-color .3s ease, transform .3s ease;
+}
+
+.cv-card:hover {
+   transform: translateY(-3px);
+   border-color: color-mix(in srgb, var(--primary) 60%, var(--border));
+}
+
+.cv-card-art {
+   position: relative;
+   display: grid;
+   min-height: 7.5rem;
+   place-items: center;
+   overflow: hidden;
+   border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+   border-radius: .75rem;
+   background: color-mix(in srgb, var(--primary) 9%, var(--bg));
+}
+
+.cv-orbit {
+   position: absolute;
+   width: 5.4rem;
+   aspect-ratio: 1;
+   border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+   border-radius: 50%;
+   transition: transform .5s ease;
+}
+
+.cv-orbit-one { transform: scale(1.25); }
+.cv-orbit-two { transform: scale(1.65); opacity: .55; }
+.cv-card:hover .cv-orbit-one { transform: scale(1.38); }
+.cv-card:hover .cv-orbit-two { transform: scale(1.82); }
+
+.cv-file-icon {
+   position: relative;
+   display: grid;
+   width: 3.2rem;
+   height: 3.8rem;
+   place-items: center;
+   color: var(--primary);
+   filter: drop-shadow(0 .4rem .75rem color-mix(in srgb, var(--primary) 30%, transparent));
+   transition: transform .3s ease;
+}
+
+.cv-card:hover .cv-file-icon { transform: translateY(-3px) rotate(-4deg); }
+.cv-file-icon svg { width: 100%; height: 100%; }
+.cv-file-icon span {
+   position: absolute;
+   right: -.35rem;
+   bottom: .2rem;
+   padding: .12rem .3rem;
+   border-radius: .2rem;
+   background: var(--primary);
+   color: #171412;
+   font-size: .55rem;
+   font-weight: 800;
+   letter-spacing: .06em;
+}
+
+.cv-art-tag {
+   position: absolute;
+   right: .5rem;
+   bottom: .4rem;
+   color: var(--muted);
+   font: 600 .55rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+   letter-spacing: .08em;
+}
+
+.cv-card-copy { min-width: 0; }
+.cv-card-eyebrow {
+   display: flex;
+   align-items: center;
+   gap: .5rem;
+   margin-bottom: .5rem;
+   color: var(--muted);
+   font: 700 .65rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+   letter-spacing: .12em;
+}
+
+.cv-status-dot {
+   width: .45rem;
+   aspect-ratio: 1;
+   border-radius: 50%;
+   background: #55a77b;
+   box-shadow: 0 0 0 .2rem color-mix(in srgb, #55a77b 16%, transparent);
+   animation: cv-status-pulse 2s ease-out infinite;
+}
+
+@keyframes cv-status-pulse {
+   50% { box-shadow: 0 0 0 .38rem color-mix(in srgb, #55a77b 0%, transparent); }
+}
+
+.cv-card-copy h3 {
+   margin: 0 0 .4rem;
+   color: var(--txt);
+   font-size: clamp(1.25rem, 2vw, 1.75rem);
+   font-weight: 600;
+   line-height: 1.2;
+}
+
+.cv-card-description {
+   max-width: 38rem;
+   color: var(--muted);
+   font-size: .95rem;
+}
+
+.cv-card-meta {
+   display: flex;
+   flex-wrap: wrap;
+   gap: .5rem 1rem;
+   margin-top: .8rem;
+   color: var(--muted);
+   font: 600 .58rem/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+   letter-spacing: .08em;
+}
+
+.cv-card-meta span + span::before {
+   display: inline-block;
+   width: .25rem;
+   aspect-ratio: 1;
+   margin: 0 .65rem .1rem 0;
+   border-radius: 50%;
+   background: var(--primary);
+   content: "";
+}
+
+.cv-download-button {
+   display: inline-flex;
+   min-height: 3rem;
+   align-items: center;
+   justify-content: center;
+   gap: .7rem;
+   padding: .8rem 1rem;
+   border: 1px solid var(--primary);
+   border-radius: .55rem;
+   background: var(--primary);
+   color: #000000;
+   font-size: .9rem;
+   font-weight: 700;
+   text-decoration: none;
+   white-space: nowrap;
+   transition: background-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+.cv-download-button svg { width: 1.1rem; height: 1.1rem; transition: transform .25s ease; }
+.cv-download-button:hover {
+   transform: translateY(-2px);
+   background: var(--txt);
+   color: var(--bg);
+   box-shadow: 0 .5rem 1rem color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.cv-download-button:hover svg { transform: translateY(2px); }
+.cv-download-button:focus-visible { outline: 3px solid var(--txt); outline-offset: 3px; }
+
+@media (max-width: 768px) {
+   .cv-card { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem; }
+   .cv-card-art { min-height: 6.5rem; }
+   .cv-download-button { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .cv-status-dot { animation: none; }
+   .cv-card, .cv-orbit, .cv-file-icon, .cv-download-button, .cv-download-button svg { transition: none; }
 }
 
 .services {
@@ -1233,19 +1413,19 @@ button:hover {
    /* padding:0 5rem; */
    overflow: hidden;
    opacity: 0;
-   border-top:  solid 1px rgba(210, 175, 103, .45);
-   border-bottom: solid 1px rgba(210, 175, 103, .45);
+   border-block: 0;
    transition: grid-template-rows .7s cubic-bezier(.22, 1, .36, 1), opacity .45s ease, padding .7s cubic-bezier(.22, 1, .36, 1);
 
 }
 
 .project-details-content {
-   min-height: 0;
+   /* min-height: 0; */
    overflow: hidden;
+   /* padding-block: 0; */
+   transition: padding-block .7s cubic-bezier(.22, 1, .36, 1);
    /* max-width: 1200px; */
    /* width: 100%; */
    /* margin-inline: auto; */
-   padding-block: 3.5rem 4rem;
 }
 
 .project-details.is-open {
@@ -1256,7 +1436,12 @@ button:hover {
    opacity: 1;
    padding: 3rem;
    padding-block: 0;
+   border-block: solid 1px rgba(210, 175, 103, .45);
 }
+
+/* .project-details.is-open .project-details-content {
+   padding-block: -rem 4rem;
+} */
 
 .project-details-close {
    margin-top: 2rem;
