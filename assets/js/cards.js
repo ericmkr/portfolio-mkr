@@ -103,7 +103,7 @@ console.info("cards.js ok.");
       
          icon: "fa-solid fa-code",
       
-         level: 90
+         level: 75
    
       },
    
@@ -113,7 +113,7 @@ console.info("cards.js ok.");
    
          icon: "fa-brands fa-js",
    
-         level: 75
+         level: 60
    
       },
    
@@ -123,7 +123,7 @@ console.info("cards.js ok.");
    
          icon: "fa-solid fa-universal-access",
    
-         level: 85
+         level: 75
    
       },
    
@@ -204,15 +204,15 @@ console.info("cards.js ok.");
 
       },
 
-      {
+      // {
    
-         title: "Product Designer - Freelance",
+      //    title: "Product Designer - Freelance",
    
-         description: "Building responsive, accessible and performant web interfaces.",
+      //    description: "Building responsive, accessible and performant web interfaces.",
    
-         period: "2025"
+      //    period: "2025"
    
-      }
+      // }
 
    ];
 
