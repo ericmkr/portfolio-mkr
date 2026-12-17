@@ -63,6 +63,31 @@
 
 html {
    scroll-behavior: smooth;
+   scrollbar-gutter: stable;
+}
+
+html:has(body.no-scroll) {
+   background-color: color-mix(in srgb, var(--bg) 35%, #000 65%);
+   scrollbar-color: color-mix(in srgb, var(--bg) 35%, #000 65%) color-mix(in srgb, var(--bg) 35%, #000 65%);
+}
+
+html:has(body.no-scroll)::-webkit-scrollbar,
+html:has(body.no-scroll)::-webkit-scrollbar-track,
+html:has(body.no-scroll)::-webkit-scrollbar-thumb {
+   background: color-mix(in srgb, var(--bg) 35%, #000 65%);
+   border-color: color-mix(in srgb, var(--bg) 35%, #000 65%);
+}
+
+html:has(body.no-scroll)::after {
+   position: fixed;
+   z-index: 1001;
+   top: 0;
+   right: 0;
+   width: var(--scrollbar-width);
+   height: 100vh;
+   background: color-mix(in srgb, var(--bg) 35%, #000 65%);
+   content: "";
+   pointer-events: none;
 }
 
 body {
@@ -1206,11 +1231,10 @@ footer {
 
 body.no-scroll {
    overflow: hidden;
-   padding-right: var(--scrollbar-width);
 }
 
 body.no-scroll .navbar, body.no-scroll .form-modal {
-   padding-right: var(--scrollbar-width);
+   padding-right: 0;
 }
 
 /* body.no-scroll main {
@@ -1222,7 +1246,7 @@ body.no-scroll .navbar, body.no-scroll .form-modal {
    position: fixed;
    top: 0;
    left: 0;
-   width: 100vw;
+   right: calc(-1 * var(--scrollbar-width));
    height: 100vh;
    background: rgba(0, 0, 0, .65);
    backdrop-filter: blur(3px);
@@ -1909,11 +1933,11 @@ body.no-scroll .navbar {
 }
 
 body.no-scroll #theme-toggle {
-   transform: translateX(calc(-1 * var(--scrollbar-width)));
+   transform: none;
 }
 
 body.no-scroll #back-to-top {
-   right: calc(1.15rem + var(--scrollbar-width));
+   right: 1.15rem;
 }
 
 /* .maintenance-page {
