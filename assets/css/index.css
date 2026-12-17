@@ -99,7 +99,9 @@ body {
    transition: background-color .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
 }
 
-a:focus-visible, #submit-btn:focus-visible, #theme-toggle:focus-visible {
+a:focus-visible,
+#theme-toggle:focus-visible,
+#submit-btn:focus-visible {
    outline: solid 3px var(--txt);
    outline-offset: 7px;
    border-radius: .6875rem;
@@ -111,7 +113,7 @@ a:focus-visible, #submit-btn:focus-visible, #theme-toggle:focus-visible {
    left: 9rem;
    transform: translateY(-200%);
    z-index: 9999;
-   transition: transform 0.3s ease;
+   transition: transform .3s ease;
 }
 
 .skip-link:focus { 
@@ -140,8 +142,6 @@ header {
    padding: 1rem 3rem;
    align-items: center;
    box-sizing: border-box;
-
-   /* display: flex; */   
 }
 
 .logo {
@@ -159,12 +159,9 @@ header {
 }
 
 .navbar-nav {
-   background-color: plum;
    display: flex;
    gap: 3rem;
    list-style: none;
-   margin: 0;
-   padding: 0;
 }
 
 .navbar-link {
@@ -184,6 +181,7 @@ header {
    justify-self: end;
    background: var(--surface);
    color: var(--txt);
+   font-weight: bold;
    border: solid 3px var(--border);
    border-radius: 111px;
    padding: .65rem .95rem;
@@ -221,7 +219,7 @@ header {
 }
 
 .hero {
-   border-bottom: solid 3px red;
+   /* border-bottom: solid 3px red; */
    min-height: 100vh;
    display: flex;
    align-items: center;
