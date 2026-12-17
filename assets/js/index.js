@@ -16,7 +16,7 @@ window.addEventListener("load", () => {
  
    if (devConfig.enabled && devConfig.scrollToSection) {
 
-      const devAnchor = "#about";
+      const devAnchor = "#contact";
 
       const target = document.querySelector(devAnchor);
 
