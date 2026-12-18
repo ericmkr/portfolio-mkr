@@ -3,11 +3,8 @@ import "./theme.js";
 
 console.info("portfolio.js ok.");
 
-<<<<<<< HEAD
-=======
 history.scrollRestoration = "manual";
 
->>>>>>> sb2
 const learnMoreBtn = document.querySelector(".learn-more-btn");
 
 const projectDetails = document.querySelector(".project-details");
@@ -36,24 +33,6 @@ const urlParams = new URLSearchParams(window.location.search);
 
 const project = urlParams.get("project");
 
-<<<<<<< HEAD
-/* =========================
-   FLOWTRACK PROJECT DETAILS OPENING
-   ========================= */
-
-if (project === "flowtrack") {
-
-   projectDetails.classList.add("is-open");
-
-   // Mise à jour de l'accessibilité
-   projectDetails.setAttribute("aria-hidden", "false");
-
-   // Le bouton doit également refléter l'état ouvert
-   learnMoreBtn.setAttribute("aria-expanded", "true");
-
-   // Modification du texte du bouton
-   learnMoreBtn.textContent = "Réduire";
-=======
 function smoothlyScrollTo(top) {
 
    const startTop = window.scrollY;
@@ -89,7 +68,6 @@ function smoothlyScrollTo(top) {
 
    requestAnimationFrame(animateScroll);
 
->>>>>>> sb2
 }
 
 /* =========================
@@ -110,20 +88,12 @@ function setProjectDetailsState(isOpen) {
 
    if (isOpen) {
 
-<<<<<<< HEAD
-      projectDetails.scrollIntoView({
-
-         behavior: "smooth",
-
-         block: "start"
-=======
       requestAnimationFrame(() => {
 
          const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
          const detailsTop = projectDetails.getBoundingClientRect().top + window.scrollY;
 
          smoothlyScrollTo(Math.max(0, detailsTop - headerHeight));
->>>>>>> sb2
 
       });
 
@@ -137,8 +107,6 @@ learnMoreBtn?.addEventListener("click", () => {
 
 });
 
-<<<<<<< HEAD
-=======
 /* Open and scroll to the project requested by the incoming link. */
 const navigationType = performance.getEntriesByType("navigation")[0]?.type;
 const isPageRefresh = navigationType === "reload" || performance.navigation?.type === 1;
@@ -153,18 +121,13 @@ if (isPageRefresh) {
    setProjectDetailsState(true);
 }
 
->>>>>>> sb2
 detailsCloseBtn?.addEventListener("click", () => {
 
    setProjectDetailsState(false);
 
-<<<<<<< HEAD
-   learnMoreBtn?.focus();
-=======
    smoothlyScrollTo(0);
 
    learnMoreBtn?.focus({ preventScroll: true });
->>>>>>> sb2
 
 });
 
