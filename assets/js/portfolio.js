@@ -3,7 +3,10 @@ import "./theme.js";
 
 console.info("portfolio.js ok.");
 
-history.scrollRestoration = "manual";
+/* Set to false to keep the browser's usual scroll position after a refresh. */
+const scrollToTopOnRefresh = false;
+
+history.scrollRestoration = scrollToTopOnRefresh ? "manual" : "auto";
 
 const learnMoreBtn = document.querySelector(".learn-more-btn");
 
@@ -111,13 +114,13 @@ learnMoreBtn?.addEventListener("click", () => {
 const navigationType = performance.getEntriesByType("navigation")[0]?.type;
 const isPageRefresh = navigationType === "reload" || performance.navigation?.type === 1;
 
-if (isPageRefresh) {
+if (isPageRefresh && scrollToTopOnRefresh) {
    window.addEventListener("pageshow", () => {
       requestAnimationFrame(() => {
          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       });
    }, { once: true });
-} else if (projectDetails && projectDetails.id.toLowerCase() === project?.toLowerCase()) {
+} else if (!isPageRefresh && projectDetails && projectDetails.id.toLowerCase() === project?.toLowerCase()) {
    setProjectDetailsState(true);
 }
 
