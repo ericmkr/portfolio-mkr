@@ -12,6 +12,8 @@ const form = document.getElementById("contact-form");
 
 const submitBtn = document.getElementById("submit-btn");
 
+const idleSubmitLabel = submitBtn.textContent.trim();
+
 const nameInput = document.getElementById("name");
 
 const emailInput = document.getElementById("email");
@@ -27,6 +29,8 @@ const fields = [
    messageInput
 
 ];
+
+let isSubmitting = false;
 
 /* =========================
    PREFILLED FORM DATA
@@ -72,7 +76,7 @@ function updateSubmitButton() {
 
    console.info("Form valid :", form.checkValidity());
 
-   submitBtn.disabled = !form.checkValidity();
+   submitBtn.disabled = isSubmitting || !form.checkValidity();
 
 }
 
@@ -185,6 +189,10 @@ function debugResponse(response, responseTime) {
 form.addEventListener("submit", async (e) => {
 
    e.preventDefault();
+
+   isSubmitting = true;
+   
+   submitBtn.disabled = true;
 
    // const formData = new FormData(form);
 
@@ -302,9 +310,11 @@ form.addEventListener("submit", async (e) => {
 
    await autoCloseModal();
 
-   submitBtn.textContent = "Send message"; 
-  
-   submitBtn.disabled = false;
+   submitBtn.textContent = idleSubmitLabel;
+
+   isSubmitting = false;
+
+   updateSubmitButton();
 
    // if (submissionSucceeded) {
 
