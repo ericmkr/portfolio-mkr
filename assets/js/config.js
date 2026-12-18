@@ -8,6 +8,14 @@ export const devConfig = {
 
    scrollToSection: true,
 
+   scrollToProjectDetails: true,
+
+   // Keep the configured project's details open on page load for visual development.
+   keepProjectDetailsOpen: true,
+
+   // true restores the prior reading position; false reopens the project and scrolls to its details.
+   preserveProjectViewOnRefresh: true,
+
    formData: {
 
       name: "Tester",

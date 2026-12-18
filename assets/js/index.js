@@ -6,6 +6,14 @@ import { devConfig } from "./config.js";
 
 console.info("index.js ok.");
 
+/* Mark project-link navigation so portfolio.js can scroll only on that arrival. */
+document.querySelectorAll('a.card-link[href*="portfolio.html?project="]').forEach(link => {
+   link.addEventListener("click", () => {
+      const projectId = new URL(link.href, window.location.href).searchParams.get("project");
+      if (projectId) sessionStorage.setItem("portfolio-project-link-arrival", projectId);
+   });
+});
+
 /* =========================
    SCROLL NAVIGATION BEHAVIOR
    ========================= */
