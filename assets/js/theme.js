@@ -14,17 +14,7 @@ function initTheme() {
    
    const themeLabel = document.getElementById("theme-label");
 
-   if (!themeToggle || !themeIcon || !themeLabel) return;
-
    const {defaultTheme, storageKey, modes, transitionDuration} = themeConfig;
-
-   let mode = localStorage.getItem(storageKey);
-   
-   if (!modes.includes(mode)) {
-   
-      mode = defaultTheme;
-   
-   }
    
    /* =========================
       SYSTEM THEME
@@ -39,17 +29,23 @@ function initTheme() {
       ? "light"
       
       : "dark";
+
+      // return window.matchMedia("(prefers-color-scheme: dark)").matches
+
+      // ? "dark"
+
+      // : "light";
     
    }
    
    /* =========================
-      THEME UI DATA
-      ========================= */
+   THEME UI DATA
+   ========================= */
 
    const themeData = {
    
       auto: {
-   
+      
          label: "Auto",
    
          icon: "🌓"
@@ -74,13 +70,27 @@ function initTheme() {
    
    };
 
+   /* =========================
+      GET SAVED MODE
+      ========================= */
+   
+   let mode = localStorage.getItem(storageKey);
+      
+   if (!modes.includes(mode)) {
+   
+      mode = defaultTheme;   
+         
+   }
+
    /* =========================   
       UPDATE THEME UI
       ========================= */
    
-   function updateThemeUI(currentTheme) {
+   function updateThemeUI(currentMode) {
 
-      const data = themeData[currentTheme];
+      if (!themeToggle || !themeIcon || !themeLabel) return;
+
+      const data = themeData[currentMode];
    
       if (!data) return;
       
@@ -92,7 +102,7 @@ function initTheme() {
    
          "aria-label",
    
-         `Current theme: ${data.label}. Activate to change theme.`
+         `Theme: ${data.label}. Change.`
    
       );
    
@@ -125,16 +135,18 @@ function initTheme() {
    }
    
    /* =========================   
-      CHANGE THEME
-      ========================= */
+   CHANGE THEME
+   ========================= */
+
+   // if (!themeToggle) return;
+
+   if (themeToggle) {
 
    themeToggle.addEventListener("click", () => {
    
       const currentIndex = modes.indexOf(mode);
    
-      const nextIndex =
-   
-      (currentIndex + 1) % modes.length;
+      const nextIndex = (currentIndex + 1) % modes.length;
       
       mode = modes[nextIndex];
 
@@ -186,6 +198,6 @@ function initTheme() {
    
    60000);
 
-}
+}};
 
 initTheme();

@@ -1,18 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-   
+
    <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <!-- <meta http-equiv="X-UA-Compatible" content="ie=edge" /> -->
-      <title>Portfolio - Victor Eric MOUKOURI</title>
+
+      <!-- =========================
+        SEO
+        ========================= -->
+
+      <meta name="author" content="Eric Moukouri">
+      <meta name="description" content="Eric Moukouri — Front-End Developer, UX/UI Designer and QA Analyst creating high-performance, accessible and user-centered digital products with intuitive interfaces and scalable web solutions.">
+
+      <link rel="canonical" href="https://ton-domaine.com/">
+
+      <title>Eric Moukouri | Front-End Developer, UX/UI Designer & QA Analyst</title>
+
+      <!-- =========================
+        COLOR & THEME
+        ========================= -->
+
+      <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+      <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+      <meta name="color-scheme" content="light dark">
+
+      <!-- =========================
+        OPEN GRAPH
+        ========================= -->
+
+      <meta property="og:type" content="website">
+      <meta property="og:title" content="Eric Moukouri | Front-End Developer, UX/UI Designer & QA Analyst">
+      <meta property="og:description" content="Front-End Developer, UX/UI Designer and QA Analyst creating high-performance, accessible and user-centered digital products.">
+      <meta property="og:url" content="https://ton-domaine.com/">
+      <meta property="og:image" content="https://ton-domaine.com/assets/images/og-image.png">
+      <meta property="og:site_name" content="Eric Moukouri">
+      <meta property="og:locale" content="en_US">
+
+      <!-- =========================
+        TWITTER / X
+        ========================= -->
+
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="Eric Moukouri | Front-End Developer, UX/UI Designer & QA Analyst">
+      <meta name="twitter:description" content="High-performance, accessible and user-centered digital products.">
+      <meta name="twitter:image" content="https://ton-domaine.com/assets/images/og-image.png">
+  
+      <!-- =========================
+        FAVICONS
+        ========================= -->
+
+      <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+      <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+      <link rel="shortcut icon" href="/favicon.ico">
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+      <!-- =========================
+        PWA
+        ========================= -->
+
+      <link rel="manifest" href="/site.webmanifest">
+
+      <!-- =========================
+        STYLES & SCRIPTS
+        ========================= -->
+
       <link rel="stylesheet" href="assets/css/index.css">
+
       <script type="module" src="assets/js/index.js"></script> 
+
    </head>
 
    <body>
 
-      <a class="skip-link" href="#main-content">Skip to main content</a>
+      <a class="skip-link" href="#main-content" hidden>Skip to main content</a>
 
       <header>
 
@@ -25,35 +85,45 @@
                <ul class="navbar-nav">
 
                   <li class="navbar-item">
+                     
                      <a class="navbar-link" href="#projects">Projects</a>
+                  
                   </li>
 
                   <li class="navbar-item">
+                  
                      <a class="navbar-link" href="#about">About</a>
+                  
                   </li>
 
                   <li class="navbar-item">
+
                      <a class="navbar-link" href="#services">Services</a>
+
                   </li>
 
                   <li class="navbar-item">
+
                      <a class="navbar-link" href="#rates">Pricing</a>
+
                   </li>
 
                   <li class="navbar-item">
+
                      <a class="navbar-link" href="#contact">Contact</a>
+
                   </li>
 
                </ul>
 
             </nav>
 
-            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Current theme: Auto. Activate to change theme.">
+            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: Auto. Change.">
                   
                <span id="theme-icon" aria-hidden="true">🌓</span>
-                
+
                <span id="theme-label">Auto</span>
-             
+
             </button>
 
          </div>
@@ -62,11 +132,11 @@
 
       <main id="main-content">
 
-         <section id="hero" class="hero" aria-labelledby="hero-title" aria-describedby="hero-description">
+         <section id="hero" class="hero" aria-labelledby="hero-title">
 
             <div class="avatar">
 
-               <img class="avatar-img" src="assets/img/4x4.jpg" width="250" height="330" alt="Portrait of Victor Eric MOUKOURI"/>
+               <img class="avatar-img" src="assets/img/4x4.jpg" width="250" height="330" alt="Portrait of Victor Eric MOUKOURI">
 
             </div>
             
@@ -76,17 +146,15 @@
 
                <h1 id="hero-title">
 
-                  <!-- <span class="sr-only">Front-End Developer</span> -->
+                  <span id="accessible-roles" class="sr-only"></span>
 
-                  <span id="typing-text" aria-live="polite">Front-End Developer</span>
+                  <span id="typing-text" aria-hidden="true">Front-End Developer</span>
 
                   <span class="cursor" aria-hidden="true">_</span>
 
                </h1>
                
-               <p class="hero-description">
-                  I create user-centric digital experiences that combine aesthetics, functionality, and validity.
-               </p>
+               <p class="hero-description">I create user-centric digital experiences that combine aesthetics, functionality, and validity.</p>
             
                <div class="hero-buttons">
 
@@ -114,13 +182,13 @@
                
                <div class="projects-grid">
 
-                  <a class="card-link" href="#">
+                  <a class="card-link" href="portfolio.html?project=flowtrack">
 
                      <article class="project-card" data-project="flowtrack">
 
                         <div class="project-image">
 
-                           <img src="assets/img/FlowTrack logo.jpg" alt="FlowTrack logo"/>
+                           <img src="assets/img/FlowTrack logo.jpg" alt="">
 
                            <div class="project-overlay">
 
@@ -150,11 +218,7 @@
 
                <h2 id="about-title">About me</h2>
 
-               <p id="about-description" class="about-description">
-                  Passionate about design and user experience, I combine creativity and methodology to create 
-                  digital products that solve real problems. My approach focuses on user research, rapid prototyping, 
-                  and continuous iteration.
-               </p>
+               <p id="about-description" class="about-description">Passionate about design and user experience, I combine creativity and methodology to create digital products that solve real problems. My approach focuses on user research, rapid prototyping, and continuous iteration.</p>
          
                <div class="about-grid">
 
@@ -170,7 +234,7 @@
 
                               <div class="icon-box">
 
-                                 <i class="fa-regular fa-user" aria-hidden="true"></i>    
+                                 <i class="fa-regular fa-user"></i>
 
                               </div>
 
@@ -208,7 +272,59 @@
 
                      </div>
 
-                  </div>  
+                  </div>
+
+                  <div class="cv-card" aria-labelledby="cv-card-title">
+
+                     <div class="cv-card-art" aria-hidden="true">
+                        
+                        <span class="cv-orbit cv-orbit-one"></span>
+                        
+                        <span class="cv-orbit cv-orbit-two"></span>
+                        
+                        <div class="cv-file-icon">
+                        
+                           <svg viewBox="0 0 48 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        
+                              <path d="M8 2.5h20l12 12V50a3.5 3.5 0 0 1-3.5 3.5h-29A3.5 3.5 0 0 1 4 50V6a3.5 3.5 0 0 1 4-3.5Z" stroke="currentColor" stroke-width="2"/>
+                        
+                              <path d="M28 3v12h12M12 25h20M12 32h20M12 39h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        
+                           </svg>
+                        
+                           <span>PDF</span>
+                        
+                        </div>
+                        
+                        <span class="cv-art-tag">01 / PROFILE</span>
+                     
+                     </div>
+
+                     <div class="cv-card-copy">
+                     
+                        <!-- <p class="cv-card-eyebrow"><span class="cv-status-dot"></span> CAREER SNAPSHOT</p> -->
+                     
+                        <h3 id="cv-card-title">Curious by design.<br>Built for people.</h3>
+                     
+                        <p class="cv-card-description">A quick look at my experience, skills, and the work I love doing.</p>
+                     
+                        <div class="cv-card-meta"><span>ERIC MOUKOURI</span><span>PDF DOCUMENT</span></div>
+                     
+                     </div>
+
+                     <a class="cv-download-button" href="assets/docs/CV - Victor Eric MOUKOURI.pdf" download="Eric-Moukouri-CV.pdf">
+                     
+                        <span>Download CV</span>
+                     
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                     
+                           <path d="M10 2.5v10m0 0 4-4m-4 4-4-4M3 14v2.5h14V14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                     
+                        </svg>
+                     
+                     </a>
+
+                  </div>
 
                </div>
 
@@ -224,9 +340,7 @@
 
                   <h2 id="services-title">Services</h2>
 
-                  <p id="services-description" class="services-description">
-                     I help brands, entrepreneurs, and teams turn ideas into clear, elegant, and reliable digital experiences.
-                  </p>
+                  <p id="services-description" class="services-description">I help brands, entrepreneurs, and teams turn ideas into clear, elegant, and reliable digital experiences.</p>
 
                </div>
 
@@ -314,9 +428,7 @@
 
                   <h2 id="testimonials-title">Testimonials</h2>
 
-                  <p id="testimonials-description" class="testimonials-description">
-                     Feedback from clients and individuals who trusted my services for their digital projects.
-                  </p>
+                  <p id="testimonials-description" class="testimonials-description">Feedback from clients and individuals who trusted my services for their digital projects.</p>
 
                </div>
 
@@ -338,14 +450,9 @@
 
                      </div>
 
-                     <p class="testimonial-message">         
-                        Eric transformed my idea into a clear landing page that looks professional and easy to use.
-                     </p>
+                     <p class="testimonial-message">Eric transformed my idea into a clear landing page that looks professional and easy to use.</p>
          
-                     <p class="testimonial-rating">
-                        <span aria-hidden="true">★★★★★</span>
-                        <span>5.0 out of 5</span>
-                     </p>
+                     <p class="testimonial-rating" aria-label="5 out of 5 stars">★★★★★ <span>5.0</span></p>
 
                   </article>
 
@@ -363,9 +470,7 @@
 
                   <h2 id="rates-title">Pricing</h2>
 
-                  <p id="rates-description" class="rates-description">
-                     Flexible packages depending on your goals, timeline, and the level of support your project needs.
-                  </p>
+                  <p id="rates-description" class="rates-description">Flexible packages depending on your goals, timeline, and the level of support your project needs.</p>
 
                </div>
                
@@ -405,9 +510,7 @@
 
                <h2 id="contact-title">Let's work together</h2>
 
-               <p id="contact-intro" class="contact-intro">
-                  Do you have a project in mind? Don't hesitate to contact me to discuss your needs.
-               </p>
+               <p id="contact-intro" class="contact-intro">Do you have a project in mind? Don't hesitate to contact me to discuss your needs.</p>
 
                <div class="contact-grid">
 
@@ -420,8 +523,11 @@
                         <div class="contact-icon">
 
                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ea7849" stroke-width="2" aria-hidden="true">
+
                               <rect x="2" y="4" width="20" height="16" rx="2"/>
+                              
                               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                           
                            </svg>
 
                         </div>
@@ -436,13 +542,16 @@
 
                      </a>
 
-                     <a href="https://github.com/ericmkr" target="_blank" class="contact-link" rel="noopener noreferrer" aria-label="GitHub profile (opens in a new tab)">
+                     <a href="https://github.com/ericmkr" target="_blank" class="contact-link" rel="noopener noreferrer">
 
                         <div class="contact-icon">
 
                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ea7849" stroke-width="2" aria-hidden="true">
+                              
                               <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                              
                               <path d="M9 18c-4.51 2-5-2-7-2"/>
+                           
                            </svg>
 
                         </div>
@@ -462,9 +571,13 @@
                         <div class="contact-icon">   
 
                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ea7849" stroke-width="2" aria-hidden="true">
+                              
                               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                              
                               <rect x="2" y="9" width="4" height="12"/>
+                              
                               <circle cx="4" cy="4" r="2"/>
+                           
                            </svg>
 
                         </div>
@@ -545,13 +658,13 @@
 
       </footer>
       
-      <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">⇧</button>
+      <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">⇧</button>
       
       <div id="modal-overlay" class="modal-overlay" hidden></div>
       
       <!-- Feedback Modal -->
       
-      <div id="form-modal" class="form-modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message" hidden>
+      <div id="form-modal" class="form-modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message" aria-live="assertive" hidden>
 
          <button id="modal-close" class="modal-close" type="button" aria-label="Close notification">&times;</button>
 
@@ -561,7 +674,7 @@
          
          <p id="modal-message">Please wait while your message is being sent.</p>
          
-         <!-- <p id="modal-countdown" class="modal-countdown" aria-live="polite"></p> -->
+         <p id="modal-countdown" class="modal-countdown" aria-live="polite"></p>
 
       </div>
 

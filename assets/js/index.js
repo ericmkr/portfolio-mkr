@@ -1,6 +1,7 @@
 import "./theme.js";
 import "./cards.js";
 import "./form.js";
+// import "./loader.js";
 import { devConfig } from "./config.js";
 
 console.info("index.js ok.");
@@ -15,7 +16,7 @@ window.addEventListener("load", () => {
  
    if (devConfig.enabled && devConfig.scrollToSection) {
 
-      const devAnchor = "#contact";
+      const devAnchor = "#hero";
 
       const target = document.querySelector(devAnchor);
 
@@ -61,17 +62,25 @@ const roles = [
 
    "UX/UI Designer"
 
-   // "Product Designer",
+   "QA Analyst"
 
-   // "Web Designer",
+   // "Product Designer"
 
-   // "Graphic Designer",
+   // "Web Designer"
 
-   // "QA Analyst"
+   // "Graphic Designer"
 
 ];
 
 const typingText = document.getElementById("typing-text");
+
+const accessibleRoles = document.getElementById("accessible-roles");
+
+if (accessibleRoles) {
+
+   accessibleRoles.textContent = roles.join(", ");
+   
+}
 
 let roleIndex = 0;
 

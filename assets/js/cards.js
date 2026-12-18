@@ -14,11 +14,11 @@ console.info("cards.js ok.");
 
          image: "assets/img/eden-market-logo.jpg",
 
-         imageAlt: "Eden Market logo",
+         imageAlt: "",
 
          category: "UX/UI Design",
 
-         link: "#",
+         link: "maintenance.html",
 
          id: "eden-market"
 
@@ -30,13 +30,13 @@ console.info("cards.js ok.");
 
          description: "UX/UI design of a mobile healthcare app for cancer patient monitoring and medical follow-up.",
 
-         image: "assets/img/ONCOLINK-splash-logo.png",
+         image: "assets/img/OncoLink-splash-logo.png",
 
-         imageAlt: "ONCOLINK logo",
+         imageAlt: "",
 
          category: "UX/UI Design",
 
-         link: "#",
+         link: "404.html",
 
          id: "oncolink"
 
@@ -103,7 +103,7 @@ console.info("cards.js ok.");
       
          icon: "fa-solid fa-code",
       
-         level: 90
+         level: 75
    
       },
    
@@ -113,7 +113,7 @@ console.info("cards.js ok.");
    
          icon: "fa-brands fa-js",
    
-         level: 75
+         level: 60
    
       },
    
@@ -123,7 +123,7 @@ console.info("cards.js ok.");
    
          icon: "fa-solid fa-universal-access",
    
-         level: 85
+         level: 75
    
       },
    
@@ -204,15 +204,15 @@ console.info("cards.js ok.");
 
       },
 
-      {
+      // {
    
-         title: "Product Designer - Freelance",
+      //    title: "Product Designer - Freelance",
    
-         description: "Building responsive, accessible and performant web interfaces.",
+      //    description: "Building responsive, accessible and performant web interfaces.",
    
-         period: "2025"
+      //    period: "2025"
    
-      }
+      // }
 
    ];
 
