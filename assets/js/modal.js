@@ -182,8 +182,6 @@ export function closeModal() {
 
    }
  
-   resolveAutoClose();
- 
    document.documentElement.style.setProperty('--scrollbar-width', `0px`);
    
    document.body.classList.remove('no-scroll');
@@ -201,6 +199,10 @@ export function closeModal() {
       overlay.hidden = true;
 
       modal.hidden = true;
+
+      document.dispatchEvent(new CustomEvent("contact-modal-closed"));
+
+      resolveAutoClose();
 
    }, 300);
 
