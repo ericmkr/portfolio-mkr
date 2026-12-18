@@ -191,6 +191,7 @@ form.addEventListener("submit", async (e) => {
    e.preventDefault();
 
    isSubmitting = true;
+   
    submitBtn.disabled = true;
 
    // const formData = new FormData(form);
