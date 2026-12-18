@@ -60,7 +60,7 @@ const roles = [
 
    "Front-End Developer",
 
-   "UX/UI Designer"
+   "UX/UI Designer",
 
    "QA Analyst"
 
