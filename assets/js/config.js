@@ -19,6 +19,22 @@ export const devConfig = {
 
 };
 
+export const projectConfig = {
+
+   keepOpenProjectId: "FlowTrack",
+
+   testUrls: {
+
+      flowtrack: "",
+
+      "eden-market": "",
+
+      oncolink: ""
+
+   }
+
+};
+
 export const formConfig = {
 
    autoTest: false,

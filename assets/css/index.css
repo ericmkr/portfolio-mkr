@@ -1462,9 +1462,21 @@ button:hover {
    padding-block: -rem 4rem;
 } */
 
-.project-details-close {
+.project-details-actions {
+   display: flex;
+   flex-wrap: wrap;
+   column-gap: 3rem;
+   row-gap: 1rem;
    margin-top: 2rem;
+}
 
+.project-details-actions button:disabled {
+   cursor: not-allowed;
+   opacity: .55;
+}
+
+.project-details-close {
+   margin-top: 0;
 }
 
 .project-details-title {

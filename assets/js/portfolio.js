@@ -1,10 +1,11 @@
 import "./theme.js";
+import { projectConfig } from "./config.js";
 // import "./loader.js";
 
 console.info("portfolio.js ok.");
 
 /* Set to false to keep the browser's usual scroll position after a refresh. */
-const scrollToTopOnRefresh = false;
+const scrollToTopOnRefresh = true;
 
 history.scrollRestoration = scrollToTopOnRefresh ? "manual" : "auto";
 
@@ -13,6 +14,20 @@ const learnMoreBtn = document.querySelector(".learn-more-btn");
 const projectDetails = document.querySelector(".project-details");
 
 const detailsCloseBtn = document.querySelector(".project-details-close");
+
+const testProjectBtn = document.querySelector(".project-test-btn");
+
+const projectTestUrl = projectConfig.testUrls[projectDetails?.id.toLowerCase()] ?? "";
+
+if (testProjectBtn) {
+
+   testProjectBtn.disabled = !projectTestUrl;
+
+   if (projectTestUrl) {
+      testProjectBtn.addEventListener("click", () => window.location.assign(projectTestUrl));
+   }
+
+}
 
 const screens = [...document.querySelectorAll(".screen")];
 
@@ -113,8 +128,14 @@ learnMoreBtn?.addEventListener("click", () => {
 /* Open and scroll to the project requested by the incoming link. */
 const navigationType = performance.getEntriesByType("navigation")[0]?.type;
 const isPageRefresh = navigationType === "reload" || performance.navigation?.type === 1;
+const keepOpenProjectId = projectConfig.keepOpenProjectId?.toLowerCase();
+const shouldKeepProjectOpen = projectDetails
+   && keepOpenProjectId
+   && projectDetails.id.toLowerCase() === keepOpenProjectId;
 
-if (isPageRefresh && scrollToTopOnRefresh) {
+if (shouldKeepProjectOpen) {
+   setProjectDetailsState(true);
+} else if (isPageRefresh && scrollToTopOnRefresh) {
    window.addEventListener("pageshow", () => {
       requestAnimationFrame(() => {
          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
@@ -128,7 +149,9 @@ detailsCloseBtn?.addEventListener("click", () => {
 
    setProjectDetailsState(false);
 
-   smoothlyScrollTo(0);
+   // OPTIONAL CLOSE-ACTION SCROLL: uncomment to return to the page top when closing details.
+   // smoothlyScrollTo(0);
+   // END OPTIONAL CLOSE-ACTION SCROLL.
 
    learnMoreBtn?.focus({ preventScroll: true });
 
