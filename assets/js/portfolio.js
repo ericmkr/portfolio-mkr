@@ -125,7 +125,9 @@ detailsCloseBtn?.addEventListener("click", () => {
 
    setProjectDetailsState(false);
 
-   smoothlyScrollTo(0);
+   // OPTIONAL CLOSE-ACTION SCROLL: uncomment to return to the page top when closing details.
+   // smoothlyScrollTo(0);
+   // END OPTIONAL CLOSE-ACTION SCROLL.
 
    learnMoreBtn?.focus({ preventScroll: true });
 
