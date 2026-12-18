@@ -39,9 +39,9 @@ function initTheme() {
    }
    
    /* =========================
-      THEME UI DATA
-      ========================= */
-      
+   THEME UI DATA
+   ========================= */
+
    const themeData = {
    
       auto: {
@@ -135,8 +135,8 @@ function initTheme() {
    }
    
    /* =========================   
-      THEME TOGGLE
-      ========================= */
+   CHANGE THEME
+   ========================= */
 
    // if (!themeToggle) return;
 
