@@ -158,6 +158,16 @@ function startCountdown(duration) {
 
 }
 
+function resolveAutoClose() {
+
+   if (!autoCloseResolve) return;
+
+   autoCloseResolve();
+
+   autoCloseResolve = null;
+
+}
+
 /* =========================
    CLOSE MODAL
    ========================= */
@@ -171,6 +181,8 @@ export function closeModal() {
       autoCloseTimer = null;
 
    }
+ 
+   resolveAutoClose();
  
    document.documentElement.style.setProperty('--scrollbar-width', `0px`);
    
