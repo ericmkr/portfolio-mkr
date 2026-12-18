@@ -3,6 +3,11 @@ import "./theme.js";
 
 console.info("portfolio.js ok.");
 
+<<<<<<< HEAD
+=======
+history.scrollRestoration = "manual";
+
+>>>>>>> sb2
 const learnMoreBtn = document.querySelector(".learn-more-btn");
 
 const projectDetails = document.querySelector(".project-details");
@@ -31,6 +36,7 @@ const urlParams = new URLSearchParams(window.location.search);
 
 const project = urlParams.get("project");
 
+<<<<<<< HEAD
 /* =========================
    FLOWTRACK PROJECT DETAILS OPENING
    ========================= */
@@ -47,6 +53,43 @@ if (project === "flowtrack") {
 
    // Modification du texte du bouton
    learnMoreBtn.textContent = "Réduire";
+=======
+function smoothlyScrollTo(top) {
+
+   const startTop = window.scrollY;
+   const distance = top - startTop;
+
+   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(distance) < 1) {
+      window.scrollTo(0, top);
+      return;
+   }
+
+   const duration = 1100;
+   const startedAt = performance.now();
+   const root = document.documentElement;
+   const previousScrollBehavior = root.style.scrollBehavior;
+   root.style.scrollBehavior = "auto";
+
+   function animateScroll(now) {
+
+      const progress = Math.min((now - startedAt) / duration, 1);
+      const easedProgress = progress < 0.5
+         ? 4 * progress ** 3
+         : 1 - ((-2 * progress + 2) ** 3) / 2;
+
+      window.scrollTo(0, startTop + distance * easedProgress);
+
+      if (progress < 1) {
+         requestAnimationFrame(animateScroll);
+      } else {
+         root.style.scrollBehavior = previousScrollBehavior;
+      }
+
+   }
+
+   requestAnimationFrame(animateScroll);
+
+>>>>>>> sb2
 }
 
 /* =========================
@@ -67,11 +110,20 @@ function setProjectDetailsState(isOpen) {
 
    if (isOpen) {
 
+<<<<<<< HEAD
       projectDetails.scrollIntoView({
 
          behavior: "smooth",
 
          block: "start"
+=======
+      requestAnimationFrame(() => {
+
+         const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+         const detailsTop = projectDetails.getBoundingClientRect().top + window.scrollY;
+
+         smoothlyScrollTo(Math.max(0, detailsTop - headerHeight));
+>>>>>>> sb2
 
       });
 
@@ -85,11 +137,34 @@ learnMoreBtn?.addEventListener("click", () => {
 
 });
 
+<<<<<<< HEAD
+=======
+/* Open and scroll to the project requested by the incoming link. */
+const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+const isPageRefresh = navigationType === "reload" || performance.navigation?.type === 1;
+
+if (isPageRefresh) {
+   window.addEventListener("pageshow", () => {
+      requestAnimationFrame(() => {
+         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      });
+   }, { once: true });
+} else if (projectDetails && projectDetails.id.toLowerCase() === project?.toLowerCase()) {
+   setProjectDetailsState(true);
+}
+
+>>>>>>> sb2
 detailsCloseBtn?.addEventListener("click", () => {
 
    setProjectDetailsState(false);
 
+<<<<<<< HEAD
    learnMoreBtn?.focus();
+=======
+   smoothlyScrollTo(0);
+
+   learnMoreBtn?.focus({ preventScroll: true });
+>>>>>>> sb2
 
 });
 
