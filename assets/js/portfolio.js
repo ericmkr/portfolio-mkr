@@ -1,15 +1,52 @@
 import "./theme.js";
+import { devConfig, projectConfig } from "./config.js";
 // import "./loader.js";
 
 console.info("portfolio.js ok.");
 
-history.scrollRestoration = "manual";
+const backTopBtn = document.getElementById("back-to-top");
+backTopBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+window.addEventListener("scroll", () => backTopBtn?.classList.toggle("show", window.scrollY > 300), { passive: true });
+
+// Use explicit scroll restoration so the viewport can be restored after the panel is reopened.
+history.scrollRestoration = devConfig.preserveProjectViewOnRefresh ? "manual" : "auto";
+
+const refreshScrollStorageKey = `portfolio-scrollY:${window.location.pathname}${window.location.search}`;
+const refreshDetailsStateKey = `portfolio-details-open:${window.location.pathname}${window.location.search}`;
+function savePortfolioScrollPosition() {
+   if (devConfig.preserveProjectViewOnRefresh) {
+      sessionStorage.setItem(refreshScrollStorageKey, String(window.scrollY));
+      if (projectDetails) sessionStorage.setItem(refreshDetailsStateKey, String(projectDetails.classList.contains("is-open")));
+   }
+}
+window.addEventListener("pagehide", savePortfolioScrollPosition);
+window.addEventListener("beforeunload", savePortfolioScrollPosition);
+let scrollSaveTimer = null;
+window.addEventListener("scroll", () => {
+   if (!devConfig.preserveProjectViewOnRefresh) return;
+   clearTimeout(scrollSaveTimer);
+   scrollSaveTimer = setTimeout(savePortfolioScrollPosition, 100);
+}, { passive: true });
 
 const learnMoreBtn = document.querySelector(".learn-more-btn");
 
 const projectDetails = document.querySelector(".project-details");
 
 const detailsCloseBtn = document.querySelector(".project-details-close");
+
+const testProjectBtn = document.querySelector(".project-test-btn");
+
+const projectTestUrl = projectConfig.testUrls[projectDetails?.id.toLowerCase()] ?? "";
+
+if (testProjectBtn) {
+
+   testProjectBtn.disabled = !projectTestUrl;
+
+   if (projectTestUrl) {
+      testProjectBtn.addEventListener("click", () => window.location.assign(projectTestUrl));
+   }
+
+}
 
 const screens = [...document.querySelectorAll(".screen")];
 
@@ -74,7 +111,7 @@ function smoothlyScrollTo(top) {
    CODEX C2 ADDITION: PROJECT DETAILS
    ========================= */
 
-function setProjectDetailsState(isOpen) {
+function setProjectDetailsState(isOpen, shouldScroll = true) {
 
    if (!projectDetails || !learnMoreBtn) return;
 
@@ -83,17 +120,23 @@ function setProjectDetailsState(isOpen) {
    learnMoreBtn.setAttribute("aria-expanded", String(isOpen));
 
    projectDetails.setAttribute("aria-hidden", String(!isOpen));
+   projectDetails.inert = !isOpen;
 
    learnMoreBtn.textContent = isOpen ? "Reduce" : "Learn more";
 
-   if (isOpen) {
+   if (isOpen && shouldScroll) {
 
       requestAnimationFrame(() => {
 
+         // BEGIN OPTIONAL AUTO-SCROLL TO PROJECT DETAILS
+
          const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+
          const detailsTop = projectDetails.getBoundingClientRect().top + window.scrollY;
 
          smoothlyScrollTo(Math.max(0, detailsTop - headerHeight));
+
+         // END OPTIONAL AUTO-SCROLL TO PROJECT DETAILS
 
       });
 
@@ -108,17 +151,48 @@ learnMoreBtn?.addEventListener("click", () => {
 });
 
 /* Open and scroll to the project requested by the incoming link. */
+
+const projectLinkArrivalKey = "portfolio-project-link-arrival";
 const navigationType = performance.getEntriesByType("navigation")[0]?.type;
 const isPageRefresh = navigationType === "reload" || performance.navigation?.type === 1;
+const linkArrivalMatchesProject = sessionStorage.getItem(projectLinkArrivalKey)?.toLowerCase() === project?.toLowerCase();
+const storedScrollY = devConfig.preserveProjectViewOnRefresh
+   ? sessionStorage.getItem(refreshScrollStorageKey)
+   : null;
+const arrivedFromProjectLink = !isPageRefresh
+   && storedScrollY === null
+   && linkArrivalMatchesProject;
+const savedScrollY = arrivedFromProjectLink ? null : storedScrollY;
+const savedDetailsState = isPageRefresh && devConfig.preserveProjectViewOnRefresh
+   ? sessionStorage.getItem(refreshDetailsStateKey)
+   : null;
+sessionStorage.removeItem(projectLinkArrivalKey);
 
-if (isPageRefresh) {
-   window.addEventListener("pageshow", () => {
+if (arrivedFromProjectLink) sessionStorage.removeItem(refreshScrollStorageKey);
+
+if (savedScrollY !== null) {
+   sessionStorage.removeItem(refreshScrollStorageKey);
+   window.addEventListener("pageshow", async () => {
+      await Promise.all([...document.images].map(image => image.decode().catch(() => {})));
+      await document.fonts?.ready;
       requestAnimationFrame(() => {
-         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+         window.scrollTo({ top: Number(savedScrollY), left: 0, behavior: "instant" });
       });
    }, { once: true });
-} else if (projectDetails && projectDetails.id.toLowerCase() === project?.toLowerCase()) {
-   setProjectDetailsState(true);
+}
+
+const keepOpenProjectId = projectConfig.keepOpenProjectId?.toLowerCase();
+
+const shouldKeepProjectOpen = projectDetails && keepOpenProjectId && projectDetails.id.toLowerCase() === keepOpenProjectId;
+
+if (isPageRefresh && savedDetailsState !== null) {
+   setProjectDetailsState(savedDetailsState === "true", false);
+} else if (shouldKeepProjectOpen && devConfig.keepProjectDetailsOpen) {
+   setProjectDetailsState(true, arrivedFromProjectLink && devConfig.scrollToProjectDetails);
+} else if (arrivedFromProjectLink && projectDetails) {
+   setProjectDetailsState(true, devConfig.scrollToProjectDetails);
+} else {
+   setProjectDetailsState(false, false);
 }
 
 detailsCloseBtn?.addEventListener("click", () => {
@@ -188,6 +262,91 @@ function showNextImage(direction) {
    updateLightboxImage();
 
 }
+
+/* Mouse/pen drag with direct pointer tracking and natural momentum on release. */
+const gallery = document.querySelector(".gallery");
+let galleryPointerDown = false;
+let galleryIsDragging = false;
+let suppressGalleryClick = false;
+let galleryVelocity = 0;
+let galleryLastX = 0;
+let galleryLastMoveAt = 0;
+let galleryInertiaFrame = null;
+let galleryStartX = 0;
+
+screens.forEach(screen => {
+   screen.draggable = false;
+});
+
+gallery?.addEventListener("pointerdown", event => {
+   if (event.pointerType === "touch" || event.button !== 0) return;
+
+   if (galleryInertiaFrame !== null) cancelAnimationFrame(galleryInertiaFrame);
+   galleryInertiaFrame = null;
+   galleryPointerDown = true;
+   galleryIsDragging = false;
+   galleryStartX = event.clientX;
+   galleryLastX = event.clientX;
+   galleryLastMoveAt = performance.now();
+   galleryVelocity = 0;
+});
+
+document.addEventListener("pointermove", event => {
+   if (!galleryPointerDown) return;
+
+   const now = performance.now();
+   const deltaX = galleryLastX - event.clientX;
+   if (!galleryIsDragging && Math.abs(event.clientX - galleryStartX) > 4) {
+      galleryIsDragging = true;
+      gallery.classList.add("is-dragging");
+   }
+   if (!galleryIsDragging) return;
+
+   event.preventDefault();
+   gallery.scrollLeft += deltaX;
+   const elapsed = Math.max(1, now - galleryLastMoveAt);
+   const sampledVelocity = deltaX / elapsed;
+   galleryVelocity = Math.max(-2.5, Math.min(2.5, galleryVelocity * .65 + sampledVelocity * .35));
+   galleryLastX = event.clientX;
+   galleryLastMoveAt = now;
+}, { passive: false });
+
+function finishGalleryDrag() {
+   if (!galleryPointerDown) return;
+
+   galleryPointerDown = false;
+   const wasDragging = galleryIsDragging;
+   galleryIsDragging = false;
+   gallery?.classList.remove("is-dragging");
+
+   if (wasDragging) {
+      suppressGalleryClick = true;
+      requestAnimationFrame(() => { suppressGalleryClick = false; });
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+         let previousFrameAt = performance.now();
+         const coast = now => {
+            const elapsed = Math.min(now - previousFrameAt, 32);
+            previousFrameAt = now;
+            gallery.scrollLeft += galleryVelocity * elapsed;
+            galleryVelocity *= Math.pow(.94, elapsed / 16.67);
+            if (Math.abs(galleryVelocity) > .025) galleryInertiaFrame = requestAnimationFrame(coast);
+            else galleryInertiaFrame = null;
+         };
+         if (Math.abs(galleryVelocity) > .08) galleryInertiaFrame = requestAnimationFrame(coast);
+      }
+   }
+}
+
+document.addEventListener("pointerup", finishGalleryDrag);
+document.addEventListener("pointercancel", finishGalleryDrag);
+
+gallery?.addEventListener("click", event => {
+   if (!suppressGalleryClick) return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   suppressGalleryClick = false;
+}, true);
 
 screens.forEach((screen, index) => {
 

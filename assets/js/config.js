@@ -4,9 +4,17 @@ export const devConfig = {
 
    enabled: true,
 
-   prefillForm: true,
+   prefillForm: false,
 
-   scrollToSection: true,
+   scrollToSection: false,
+
+   scrollToProjectDetails: true,
+
+   // Keep the configured project's details open on page load for visual development.
+   keepProjectDetailsOpen: false,
+
+   // true restores the prior reading position; false reopens the project and scrolls to its details.
+   preserveProjectViewOnRefresh: true,
 
    formData: {
 
@@ -15,6 +23,22 @@ export const devConfig = {
       email: "tester@tests.test",
 
       message: "Hello, this is a test message sent automatically to verify that the form is working correctly."
+   }
+
+};
+
+export const projectConfig = {
+
+   keepOpenProjectId: "FlowTrack",
+
+   testUrls: {
+
+      flowtrack: "",
+
+      "eden-market": "",
+
+      oncolink: ""
+
    }
 
 };
