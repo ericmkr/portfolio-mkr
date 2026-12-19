@@ -2,7 +2,7 @@ console.info("config.js ok.");
 
 export const devConfig = {
 
-   enabled: true,
+   enabled: false,
 
    prefillForm: true,
 
