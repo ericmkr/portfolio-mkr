@@ -27,7 +27,7 @@
 
    <body>
       
-      <a class="skip-link" href="#main-content">Skip to main content</a>
+      <!-- <a class="skip-link" href="#main-content">Skip to main content</a> -->
    
       <header>
 
@@ -59,13 +59,13 @@
                      
                   </div>
                      
-                  <div class="card-text light-blue">
+                  <div class="card-text">
                   
                      <h2>FlowTrack</h2>
       
-                     <p>Application mobile pour la gestion des tâches quotidiennes</p>               
+                     <p>Mobile app for daily task management</p>               
                   
-                     <button class="learn-more-btn" type="button" aria-expanded="false" aria-controls="FlowTrack">Learn more</button>
+                     <button class="btn-primary learn-more-btn" type="button" aria-expanded="false" aria-controls="FlowTrack">Learn more</button>
                   
                   </div>   
                   
@@ -73,31 +73,31 @@
                   
                      <div class="project-details-content">
                   
-                        <h3 class="project-details-title">Problème</h3>
+                        <h3 class="project-details-title">Problem</h3>
                   
-                        <p>Les utilisateurs trouvent les applications de productivité trop complexes et les abandonnent après quelques jours d'utilisation.</p>      
+                        <p>Users find productivity apps too complex and abandon them after just a few days.</p>      
                   
-                        <h3 class="project-details-title">Approche</h3>
+                        <h3 class="project-details-title">Approach</h3>
                   
-                        <p>Recherche utilisateur approfondie, architecture de l'information simplifiée, micro-interactions favorisant l'engagement quotidien, tests itératifs auprès d'utilisateurs réels.</p>
+                        <p>In-depth user research, simplified information architecture, micro-interactions that encourage daily engagement, and iterative testing with real users.</p>
                   
-                        <h3 class="project-details-title">Résultats</h3>   
+                        <h3 class="project-details-title">Results</h3>   
                   
-                        <ul>
+                        <ul class="project-details-content li">
                   
-                           <li>Prototype testé : augmentation de 45 % de la rétention au cours de la première semaine.</li>
+                           <li>Prototype testing showed a 45% increase in first-week retention.</li>
                   
-                           <li>Interface minimaliste avec un parcours d'intégration fluide et des animations cohérentes.</li>
+                           <li>Minimal interface with a smooth onboarding flow and consistent animations.</li>
                   
-                           <li>Note de satisfaction des utilisateurs : 4,8/5 étoiles.</li>
+                           <li>User satisfaction rating: 4.8 out of 5 stars.</li>
                   
                         </ul>
 
-                        <h3 class="project-details-title">Outils</h3>                                       
+                        <h3 class="project-details-title">Tools</h3>                                       
                   
                         <p>Miro, Visily, Google Apps Script, Gamma.</p>
 
-                           <h3 class="project-details-title">Galerie</h3>
+                           <h3 class="project-details-title">Gallery</h3>
                            
                            <div class="gallery">
                   
@@ -135,7 +135,13 @@
                   
                            </div> -->
                   
-                           <button class="close project-details-close" type="button">Close project details</button>
+                           <div class="project-details-actions">
+
+                              <button class="close project-details-close" type="button">Close project details</button>
+
+                              <button class="project-test-btn" type="button" disabled>I want more !</button>
+
+                           </div>
                   
                            <!-- CODEX C2 ADDITION: fullscreen gallery modal -->
                   
@@ -162,13 +168,12 @@
                
                   
                      <div class="card-text light-green">     
-               
                   
                         <h2>Eden Market</h2>
                   
                         <p>E-market platform</p>
                   
-                        <button>LEARN MORE</button>
+                        <a class="btn-primary" href="maintenance.html">Learn more</a>
                
                      </div>
                   
@@ -180,8 +185,19 @@
                
                   <!-- </div> -->
 
-               </section>
+            </section>
+
+         </main>
+
+         <footer>
+
+            <small>&copy; 2026 MKR Gang. All rights reserved</small>
+
+         </footer>
+
+         <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">⇧</button>
       
+
          
                <!-- CODEX C2 ADDITION: global loading transition -->
          
@@ -196,8 +212,6 @@
                   </div>
          
                </div> -->
-
-         
-
+  
    </body>
 </html>
