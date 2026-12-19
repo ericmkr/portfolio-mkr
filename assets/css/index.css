@@ -23,9 +23,10 @@
 
    --accent: #f8e0be57;
    --muted: #717182;
+   --project-card: #F0D8B9;
 
-   --light-blue: #DFF3FF;
-   --light-green: ;
+   --blue: #DFF3FF;
+   --green: #D4FAD8;
 
    --input-bg: #f3f3f5;
 
@@ -55,9 +56,10 @@
 
    --accent: #1C1B18;
    --muted: #c2bbaf;
+   --project-card: #585044;
 
-   --dark-blue: #17303D;
-   --dark-green: ;
+   --blue: #07344c;
+   --green: #1D3828;
 
    --input-bg: #343436;
   
@@ -1376,6 +1378,7 @@ body.no-scroll .navbar, body.no-scroll .form-modal {
 }
 
 .card-text {
+   background-color: var(--project-card);
    display: flex;
    flex-direction: column;
    align-items: center;
@@ -1388,24 +1391,14 @@ body.no-scroll .navbar, body.no-scroll .form-modal {
    transition : background-color .3s ease, color .3s ease;
 }
 
+/* .card-text1 {
+   background-color: var(--blue);
+   display: flex;
+   flex-direction: column;
+} */
+
 .card-text h2 {
    font-size: 2.75rem;
-}
-
-.light-blue {
-   background-color: #dff3ff;
-}
-
-.light-green {
-   background-color: #d4fad8;
-}
-
-.dark-blue {
-   background-color: #17303D;
-}
-
-.dark-green {
-   background-color: darkgreen;
 }
 
 button {
@@ -1423,7 +1416,6 @@ button:hover {
 }
 
 .project-details {
-   /* background-color: #faf8f2; */
    background-color: var(--accent);
    grid-column: 1 / -1;
    display: grid;
@@ -1542,7 +1534,8 @@ button:hover {
    margin: 3rem 0 .75rem;
    font-size: 1.25rem;
    font-weight: 700;
-   color: #171717;
+   color: var(--txt);
+   /* color: #c6ae8b; */
    position: relative;
    padding-bottom: .45rem;
 }
@@ -1563,7 +1556,15 @@ button:hover {
 }
 
 .project-details-content p {
-   color: #555;
+   /* color: #f5f1e8; */
+   color: var(--muted);
+   line-height: 1.8;
+   font-size: .95rem;
+   max-width: 950px;
+}
+
+.project-details-content li {
+   color: #f5f1e8;
    line-height: 1.8;
    font-size: .95rem;
    max-width: 950px;
