@@ -80,6 +80,16 @@ function updateSubmitButton() {
 
 }
 
+document.addEventListener("contact-modal-closed", () => {
+
+   if (!isSubmitting) return;
+
+   submitBtn.textContent = idleSubmitLabel;
+   isSubmitting = false;
+   updateSubmitButton();
+
+});
+
 fields.forEach(field => {
 
    field.addEventListener("input", updateSubmitButton);
