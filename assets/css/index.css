@@ -1800,7 +1800,7 @@ button:hover {
    .hero-content { width: 100%; max-width: 34rem; }
    .hero-tag { font-size: 1rem; }
    strong { font-size: inherit; }
-   #typing-text { font-size: clamp(2rem, 10vw, 3.25rem); overflow-wrap: anywhere; }
+   #typing-text { font-size: clamp(1.65rem, 7.5vw, 2.6rem); white-space: nowrap; }
    .hero-description { font-size: 1.05rem; margin: 1rem auto 1.5rem; }
    .hero-buttons { flex-wrap: wrap; gap: .75rem; }
    .hero-buttons a { flex: 1 1 9rem; text-align: center; }
