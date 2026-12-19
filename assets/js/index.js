@@ -9,8 +9,14 @@ console.info("index.js ok.");
 /* Mark project-link navigation so portfolio.js can scroll only on that arrival. */
 document.querySelectorAll('a.card-link[href*="portfolio.html?project="]').forEach(link => {
    link.addEventListener("click", () => {
-      const projectId = new URL(link.href, window.location.href).searchParams.get("project");
-      if (projectId) sessionStorage.setItem("portfolio-project-link-arrival", projectId);
+      const destination = new URL(link.href, window.location.href);
+      const projectId = destination.searchParams.get("project");
+      if (projectId) {
+         sessionStorage.setItem("portfolio-project-link-arrival", projectId);
+         // A deliberate project-link visit must start the same auto-scroll every time,
+         // rather than restoring a reading position saved from an earlier visit.
+         sessionStorage.removeItem(`portfolio-scrollY:${destination.pathname}${destination.search}`);
+      }
    });
 });
 

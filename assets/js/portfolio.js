@@ -4,13 +4,19 @@ import { devConfig, projectConfig } from "./config.js";
 
 console.info("portfolio.js ok.");
 
+const backTopBtn = document.getElementById("back-to-top");
+backTopBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+window.addEventListener("scroll", () => backTopBtn?.classList.toggle("show", window.scrollY > 300), { passive: true });
+
 // Use explicit scroll restoration so the viewport can be restored after the panel is reopened.
 history.scrollRestoration = devConfig.preserveProjectViewOnRefresh ? "manual" : "auto";
 
 const refreshScrollStorageKey = `portfolio-scrollY:${window.location.pathname}${window.location.search}`;
+const refreshDetailsStateKey = `portfolio-details-open:${window.location.pathname}${window.location.search}`;
 function savePortfolioScrollPosition() {
    if (devConfig.preserveProjectViewOnRefresh) {
       sessionStorage.setItem(refreshScrollStorageKey, String(window.scrollY));
+      if (projectDetails) sessionStorage.setItem(refreshDetailsStateKey, String(projectDetails.classList.contains("is-open")));
    }
 }
 window.addEventListener("pagehide", savePortfolioScrollPosition);
@@ -114,6 +120,7 @@ function setProjectDetailsState(isOpen, shouldScroll = true) {
    learnMoreBtn.setAttribute("aria-expanded", String(isOpen));
 
    projectDetails.setAttribute("aria-hidden", String(!isOpen));
+   projectDetails.inert = !isOpen;
 
    learnMoreBtn.textContent = isOpen ? "Reduce" : "Learn more";
 
@@ -156,6 +163,9 @@ const arrivedFromProjectLink = !isPageRefresh
    && storedScrollY === null
    && linkArrivalMatchesProject;
 const savedScrollY = arrivedFromProjectLink ? null : storedScrollY;
+const savedDetailsState = isPageRefresh && devConfig.preserveProjectViewOnRefresh
+   ? sessionStorage.getItem(refreshDetailsStateKey)
+   : null;
 sessionStorage.removeItem(projectLinkArrivalKey);
 
 if (arrivedFromProjectLink) sessionStorage.removeItem(refreshScrollStorageKey);
@@ -175,10 +185,14 @@ const keepOpenProjectId = projectConfig.keepOpenProjectId?.toLowerCase();
 
 const shouldKeepProjectOpen = projectDetails && keepOpenProjectId && projectDetails.id.toLowerCase() === keepOpenProjectId;
 
-if (shouldKeepProjectOpen && devConfig.keepProjectDetailsOpen) {
+if (isPageRefresh && savedDetailsState !== null) {
+   setProjectDetailsState(savedDetailsState === "true", false);
+} else if (shouldKeepProjectOpen && devConfig.keepProjectDetailsOpen) {
    setProjectDetailsState(true, arrivedFromProjectLink && devConfig.scrollToProjectDetails);
 } else if (arrivedFromProjectLink && projectDetails) {
    setProjectDetailsState(true, devConfig.scrollToProjectDetails);
+} else {
+   setProjectDetailsState(false, false);
 }
 
 detailsCloseBtn?.addEventListener("click", () => {
